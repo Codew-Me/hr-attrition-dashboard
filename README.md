@@ -7,12 +7,12 @@ Which employees are most likely to leave the company, and what can HR do to keep
 [IBM HR Analytics Employee Attrition & Performance](https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset) – fictional data created by IBM data scientists, with 1,470 employees and 35 columns (department, job role, age, income, overtime, satisfaction scores and whether the employee left).
 
 ## Tools
-Power BI (dashboard, DAX measures, slicers), Python/Pandas (data preparation)
+Power BI (dashboard, DAX measures, what-if parameter), Python/Pandas (data preparation)
 
 ## Project Files
 | File | What it contains |
 |---|---|
-| `dashboard/hr_attrition_dashboard.pbix` | Power BI dashboard |
+| `dashboard/hr_attrition_dashboard.pbix` | Power BI dashboard with a what-if overtime slider |
 | `hr_data_preparation.ipynb` | Cleans the data, adds grouping columns and checks the main patterns |
 | `data/ibm_hr_attrition.csv` | Original dataset |
 | `data/hr_attrition_clean.csv` | Cleaned dataset used by Power BI |
@@ -25,9 +25,16 @@ Power BI (dashboard, DAX measures, slicers), Python/Pandas (data preparation)
 - Added order columns so the bands appear in the right order in Power BI.
 
 ## Power BI Dashboard
-![Power BI dashboard](images/powerbi_dashboard.png)
+![Power BI dashboard](images/powerbi_dashboard_v2.png)
 
-The dashboard has KPI cards (employees, employees who left, attrition rate), charts by job role, overtime, age group, income band and years at the company, and slicers for department, gender and job level.
+- **KPI cards:** employees, employees who left, attrition rate, leavers saved and expected attrition rate, built with DAX measures (`COUNTROWS`, `SUM`, `DIVIDE`, `CALCULATE`).
+- **Charts:** attrition rate by job role and by overtime.
+- **What-if slider:** choose what % of overtime staff stop working overtime. The cards show how many leavers could be avoided and the new attrition rate. For example, cutting overtime for 25% of overtime staff gives about 21 fewer leavers and an attrition rate of 14.7% instead of 16.1%.
+
+```
+Leavers Saved = overtime staff × % moved off overtime × (overtime attrition rate − non-overtime attrition rate)
+Expected Attrition Rate = (Employees Left − Leavers Saved) / Employees
+```
 
 ## Key Findings
 1. **16.1% of employees left (237 of 1,470).**
@@ -50,4 +57,5 @@ The dashboard has KPI cards (employees, employees who left, attrition rate), cha
 
 ## Limitations
 - The data is fictional, created by IBM for practice, so it shows patterns rather than real company results.
+- The what-if slider assumes that staff taken off overtime would then leave at the same rate as staff without overtime. This is an estimate, not a proven effect.
 - These are links, not proven causes. For example, young employees are also more likely to be in lower-paid, entry-level roles.
